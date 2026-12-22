@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: uzscambase-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CHANNEL_ID
+        value: "@uzscambase"
+      - key: CHANNEL_URL
+        value: "https://t.me/uzscambase"
+      - key: ADMIN_GROUP_ID
+        sync: false
+      - key: SUPER_ADMIN_IDS
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: PUBLISH_RESELLER_TO_CHANNEL
+        value: "true"
+      - key: MIN_RESELLER_TRADES
+        value: "50"
