@@ -13,6 +13,18 @@ logger = logging.getLogger(__name__)
 
 
 async def is_user_subscribed(bot: Bot, channel_id: str | int, user_id: int) -> bool:
+    # Normalize chat_id (strip whitespace, handle t.me/ links if accidentally stored)
+    if isinstance(channel_id, str):
+        cid = channel_id.strip()
+        if cid.startswith("https://t.me/") or cid.startswith("http://t.me/"):
+            slug = cid.rstrip("/").split("/")[-1]
+            if not slug.startswith("+"):
+                cid = f"@{slug}"
+        elif cid.lstrip("-").isdigit():
+            channel_id = int(cid)
+        else:
+            channel_id = cid if cid.startswith("@") else f"@{cid}"
+
     try:
         member = await bot.get_chat_member(chat_id=channel_id, user_id=user_id)
         if member.status in {
@@ -25,9 +37,13 @@ async def is_user_subscribed(bot: Bot, channel_id: str | int, user_id: int) -> b
             return True
         return False
     except TelegramAPIError as exc:
+        err_text = str(exc).lower()
         logger.warning("Kanal obunasini tekshirishda xatolik (%s): %s", channel_id, exc)
-        # Agar bot kanalda admin bo'lmasa yoki kanal topilmasa, foydalanuvchini bloklab qo'ymaymiz
-        return True
+        # User not in chat -> definitely NOT subscribed
+        if "user not found" in err_text or "member not found" in err_text or "participant" in err_text:
+            return False
+        # Otherwise (e.g. bot is not admin / bad chat_id) treat as NOT subscribed so force-sub isn't silently bypassed
+        return False
 
 
 async def get_missing_channels(
