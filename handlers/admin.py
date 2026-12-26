@@ -747,3 +747,110 @@ async def exec_add_admin_profile(message: Message, state: FSMContext, repo: Repo
         f"👑 Admin profil #{pid} ({esc(display_name)}) yaratildi va tasdiqlandi!",
         reply_markup=main_menu_keyboard(True),
     )
+
+
+# ------------------------------------------------------------------
+# Majburiy obuna kanallari / guruhlarini boshqarish
+# ------------------------------------------------------------------
+from aiogram.fsm.state import State, StatesGroup
+from services.referrals import (
+    add_required_channel,
+    get_required_channels,
+    remove_required_channel,
+)
+
+
+class AdminReqChannelState(StatesGroup):
+    waiting_channel = State()
+
+
+def _req_channels_kb(channels: list[dict[str, str]]) -> InlineKeyboardMarkup:
+    rows: list[list[InlineKeyboardButton]] = []
+    for idx, ch in enumerate(channels):
+        title = ch.get("title") or ch["id"]
+        rows.append([InlineKeyboardButton(text=f"🗑 O'chirish: {title}", callback_data=f"adm_req_del:{idx}")])
+    rows.append([InlineKeyboardButton(text="➕ Kanal / Guruh qo'shish", callback_data="adm_req_add")])
+    rows.append([InlineKeyboardButton(text="✖️ Yopish", callback_data="fsm_cancel")])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+@router.callback_query(F.data == "adm_menu:req_channels")
+async def cb_adm_req_channels(callback: CallbackQuery, repo: Repository, config: Config) -> None:
+    if not await repo.is_admin(callback.from_user.id, config.super_admin_ids):
+        await callback.answer("⛔️ Ruxsat yo'q!", show_alert=True)
+        return
+    channels = await get_required_channels(repo, config)
+    if channels:
+        text = "🔐 <b>Majburiy obuna kanallari va guruhlari:</b>\n\n" + "\n".join(
+            f"{i}. <b>{esc(c.get('title') or c['id'])}</b> — <code>{esc(c['id'])}</code>\n   🔗 {esc(c['url'])}"
+            for i, c in enumerate(channels, 1)
+        )
+    else:
+        text = "🔐 <b>Majburiy obuna ro'yxati hozircha bo'sh.</b>"
+    await callback.answer()
+    if callback.message:
+        await callback.message.answer(text, reply_markup=_req_channels_kb(channels), disable_web_page_preview=True)
+
+
+@router.callback_query(F.data == "adm_req_add")
+async def cb_adm_req_add(callback: CallbackQuery, state: FSMContext, repo: Repository, config: Config) -> None:
+    if not await repo.is_admin(callback.from_user.id, config.super_admin_ids):
+        await callback.answer("⛔️ Ruxsat yo'q!", show_alert=True)
+        return
+    await state.set_state(AdminReqChannelState.waiting_channel)
+    await callback.answer()
+    if callback.message:
+        await callback.message.answer(
+            "➕ <b>Yangi majburiy kanal yoki guruhni yuboring:</b>\n\n"
+            "Format (har biri <code>|</code> bilan ajratilgan):\n"
+            "<code>@kanal_username | https://t.me/kanal_username | Kanal nomi</code>\n\n"
+            "Yoki shaxsiy guruh uchun:\n"
+            "<code>-1001234567890 | https://t.me/+invite_link | Guruh nomi</code>\n\n"
+            "<i>⚠️ Bot o'sha kanal/guruhda admin bo'lishi shart!</i>",
+            reply_markup=cancel_keyboard(),
+        )
+
+
+@router.message(AdminReqChannelState.waiting_channel)
+async def msg_adm_req_add(message: Message, state: FSMContext, repo: Repository, config: Config) -> None:
+    if not message.from_user or not await repo.is_admin(message.from_user.id, config.super_admin_ids):
+        return
+    raw = (message.text or "").strip()
+    parts = [p.strip() for p in raw.split("|")]
+    if len(parts) < 2:
+        await message.answer(
+            "⚠️ Format noto'g'ri. Namuna:\n"
+            "<code>@uzscambase | https://t.me/uzscambase | UzScamBase</code>"
+        )
+        return
+    chat_id = parts[0]
+    url = parts[1]
+    title = parts[2] if len(parts) >= 3 and parts[2] else chat_id
+    channels = await add_required_channel(repo, config, chat_id, url, title)
+    await state.clear()
+    await message.answer(
+        f"✨ <b>Qo'shildi!</b> Jami majburiy kanallar/guruhlar: <b>{len(channels)}</b> ta.",
+        reply_markup=_req_channels_kb(channels),
+    )
+
+
+@router.callback_query(F.data.startswith("adm_req_del:"))
+async def cb_adm_req_del(callback: CallbackQuery, repo: Repository, config: Config) -> None:
+    if not await repo.is_admin(callback.from_user.id, config.super_admin_ids):
+        await callback.answer("⛔️ Ruxsat yo'q!", show_alert=True)
+        return
+    raw_idx = (callback.data or "").split(":", 1)[1]
+    if not raw_idx.isdigit():
+        await callback.answer()
+        return
+    channels = await remove_required_channel(repo, config, int(raw_idx))
+    await callback.answer("🗑 O'chirildi!")
+    if callback.message:
+        if channels:
+            text = "🔐 <b>Majburiy obuna kanallari va guruhlari:</b>\n\n" + "\n".join(
+                f"{i}. <b>{esc(c.get('title') or c['id'])}</b> — <code>{esc(c['id'])}</code>\n   🔗 {esc(c['url'])}"
+                for i, c in enumerate(channels, 1)
+            )
+        else:
+            text = "🔐 <b>Majburiy obuna ro'yxati hozircha bo'sh.</b>"
+        await callback.message.edit_text(text, reply_markup=_req_channels_kb(channels), disable_web_page_preview=True)

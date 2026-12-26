@@ -7,6 +7,7 @@ from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMar
 
 from config import Config
 from database.queries import Repository
+from services.referrals import get_required_channels
 
 logger = logging.getLogger(__name__)
 
@@ -29,12 +30,36 @@ async def is_user_subscribed(bot: Bot, channel_id: str | int, user_id: int) -> b
         return True
 
 
-def build_subscribe_keyboard(channel_url: str) -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(
-        inline_keyboard=[
-            [InlineKeyboardButton(text="📢 Kanalga obuna bo'lish", url=channel_url)],
-            [InlineKeyboardButton(text="✅ Obuna bo'ldim", callback_data="check_subscription")],
-        ]
+async def get_missing_channels(
+    bot: Bot, repo: Repository, config: Config, user_id: int
+) -> list[dict[str, str]]:
+    channels = await get_required_channels(repo, config)
+    missing: list[dict[str, str]] = []
+    for ch in channels:
+        chat_id = int(ch["id"]) if ch["id"].lstrip("-").isdigit() else ch["id"]
+        if not await is_user_subscribed(bot, chat_id, user_id):
+            missing.append(ch)
+    return missing
+
+
+def build_subscribe_keyboard(channels: list[dict[str, str]] | str) -> InlineKeyboardMarkup:
+    rows: list[list[InlineKeyboardButton]] = []
+    if isinstance(channels, str):
+        rows.append([InlineKeyboardButton(text="⚜️ Obuna bo'lish / Subscribe", url=channels)])
+    else:
+        for i, ch in enumerate(channels, 1):
+            label = ch.get("title") or f"Kanal #{i}"
+            rows.append([InlineKeyboardButton(text=f"⚜️ {label}", url=ch["url"])])
+    rows.append([InlineKeyboardButton(text="✨ Obuna bo'ldim / Check", callback_data="check_subscription")])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+def build_subscribe_prompt(channels: list[dict[str, str]]) -> str:
+    links = "\n".join(f"  ▪️ <a href=\"{ch['url']}\">{ch.get('title') or ch['id']}</a>" for ch in channels)
+    return (
+        "🔐 <b>Davom etish uchun quyidagi kanal va guruhlarga obuna bo'ling:</b>\n\n"
+        f"{links}\n\n"
+        "✨ Obuna bo'lgach, <b>«✨ Obuna bo'ldim / Check»</b> tugmasini bosing."
     )
 
 
@@ -61,7 +86,7 @@ class UserAccessMiddleware(BaseMiddleware):
         is_admin = await self.repo.is_admin(user.id, self.config.super_admin_ids)
 
         if db_user and db_user["is_banned"] and not is_admin:
-            text = "🚫 Siz botdan foydalanishdan vaqtincha bloklangansiz."
+            text = "⛔️ Siz botdan foydalanishdan vaqtincha bloklangansiz."
             if isinstance(event, Message) and event.chat.type == ChatType.PRIVATE:
                 await event.answer(text)
             elif isinstance(event, CallbackQuery):
@@ -73,27 +98,27 @@ class UserAccessMiddleware(BaseMiddleware):
         is_private = chat is not None and chat.type == ChatType.PRIVATE
 
         if is_private and not is_admin:
-            # 'check_subscription' callbackining o'zi handlerda tekshiriladi
-            if isinstance(event, CallbackQuery) and event.data == "check_subscription":
+            # Til tanlash va /start (referalni saqlab, avval til tanlash chiqishi uchun) ruxsat etiladi
+            if isinstance(event, CallbackQuery) and (
+                event.data == "check_subscription" or (event.data or "").startswith("lang:")
+            ):
+                return await handler(event, data)
+            if isinstance(event, Message) and (event.text or "").startswith("/start"):
                 return await handler(event, data)
 
             force_sub = await self.repo.get_setting("force_subscribe", "1")
             if force_sub == "1":
                 bot: Bot = data["bot"]
-                subscribed = await is_user_subscribed(bot, self.config.channel_id, user.id)
-                if not subscribed:
-                    prompt = (
-                        "🔒 <b>Botdan to'liq foydalanish uchun rasmiy kanalimizga obuna bo'ling:</b>\n\n"
-                        f"👉 {self.config.channel_url}\n\n"
-                        "Obuna bo'lgach, <b>«✅ Obuna bo'ldim»</b> tugmasini bosing."
-                    )
-                    kb = build_subscribe_keyboard(self.config.channel_url)
+                missing = await get_missing_channels(bot, self.repo, self.config, user.id)
+                if missing:
+                    prompt = build_subscribe_prompt(missing)
+                    kb = build_subscribe_keyboard(missing)
                     if isinstance(event, Message):
-                        await event.answer(prompt, reply_markup=kb)
+                        await event.answer(prompt, reply_markup=kb, disable_web_page_preview=True)
                     elif isinstance(event, CallbackQuery):
-                        await event.answer("Avval kanalga obuna bo'ling!", show_alert=True)
+                        await event.answer("🔐 Avval barcha kanal va guruhlarga obuna bo'ling!", show_alert=True)
                         if event.message:
-                            await event.message.answer(prompt, reply_markup=kb)
+                            await event.message.answer(prompt, reply_markup=kb, disable_web_page_preview=True)
                     return None
 
         return await handler(event, data)

@@ -12,6 +12,16 @@ def report_category_kb() -> InlineKeyboardMarkup:
     )
 
 
+def report_action_kb(post_label: str, help_label: str) -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [InlineKeyboardButton(text=post_label, callback_data="rep_act:post")],
+            [InlineKeyboardButton(text=help_label, callback_data="rep_act:help")],
+            [InlineKeyboardButton(text="✖️ Bekor qilish", callback_data="fsm_cancel")],
+        ]
+    )
+
+
 def report_confirm_kb() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         inline_keyboard=[
@@ -217,6 +227,9 @@ def admin_panel_kb(force_sub_enabled: bool) -> InlineKeyboardMarkup:
             [
                 InlineKeyboardButton(text="🗑 Qora ro'yxatdan o'chirish", callback_data="adm_menu:del_bl"),
                 InlineKeyboardButton(text="👑 Admin profil yaratish", callback_data="adm_menu:add_admin_prof"),
+            ],
+            [
+                InlineKeyboardButton(text="🔐 Majburiy obuna kanallari", callback_data="adm_menu:req_channels"),
             ],
         ]
     )

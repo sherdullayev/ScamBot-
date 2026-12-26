@@ -22,7 +22,8 @@ def main_menu_keyboard(is_admin: bool = False, lang: str = "uz") -> ReplyKeyboar
         [KeyboardButton(text=t(lang, "btn_search")), KeyboardButton(text=t(lang, "btn_blacklist"))],
         [KeyboardButton(text=t(lang, "btn_report")), KeyboardButton(text=t(lang, "btn_appeal"))],
         [KeyboardButton(text=t(lang, "btn_profiles")), KeyboardButton(text=t(lang, "btn_nominations"))],
-        [KeyboardButton(text=t(lang, "btn_help")), KeyboardButton(text=t(lang, "btn_lang"))],
+        [KeyboardButton(text=t(lang, "btn_referral")), KeyboardButton(text=t(lang, "btn_lang"))],
+        [KeyboardButton(text=t(lang, "btn_help")), KeyboardButton(text=t(lang, "btn_contact"))],
     ]
     if is_admin:
         rows.append([KeyboardButton(text=t(lang, "btn_admin_panel"))])

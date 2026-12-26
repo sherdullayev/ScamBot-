@@ -15,356 +15,403 @@ DEFAULT_LANG = "uz"
 
 TEXTS: dict[str, dict[str, str]] = {
     "uz": {
-        "btn_search": "🔍 Tekshirish (Baza)",
-        "btn_blacklist": "📋 Qora ro'yxat",
-        "btn_report": "🚨 Shikoyat yuborish",
-        "btn_profiles": "🛡 Reseller / Admin profillari",
-        "btn_nominations": "🏆 Nominatsiyalar (Oy / Yil)",
+        "btn_search": "⚡️ Tekshirish (Baza)",
+        "btn_blacklist": "🗂 Qora ro'yxat",
+        "btn_report": "🔥 Shikoyat yuborish",
+        "btn_profiles": "⚜️ Reseller / Adminlar",
+        "btn_nominations": "🏆 Nominatsiyalar",
         "btn_appeal": "⚖️ Apellyatsiya",
-        "btn_help": "ℹ️ Qoidalar va Yordam",
+        "btn_referral": "💎 Referal / Top",
+        "btn_help": "✨ Qoidalar va Yordam",
+        "btn_contact": "👑 Adminga bog'lanish",
         "btn_lang": "🌐 Til / Language",
-        "btn_admin_panel": "⚙️ Admin Panel",
-        "btn_cancel": "❌ Bekor qilish",
+        "btn_admin_panel": "👑 Admin Panel",
+        "btn_cancel": "✖️ Bekor qilish",
         "btn_skip": "⏭ O'tkazib yuborish",
-        "btn_done": "✅ Tayyor, davom etish",
-        "choose_lang": "🌐 <b>Kerakli tilni tanlang:</b>",
-        "lang_saved": "✅ Til o'zgartirildi: <b>{lang_name}</b>",
+        "btn_done": "✨ Tayyor, davom etish",
+        "choose_lang": "🌐 <b>Avval kerakli tilni tanlang:</b>",
+        "lang_saved": "✨ Til tanlandi: <b>{lang_name}</b>",
         "welcome": (
-            "🛡 <b>@uzscambase — Rasmiy Tekshiruv va Qora Ro'yxat Boti</b>\n\n"
+            "👑 <b>@uzscambase — VIP Tekshiruv va Qora Ro'yxat Boti</b>\n\n"
             "Bu bot orqali siz:\n"
-            "• 🔍 Savdodan oldin shaxsni (ID, @username, karta, telefon) tekshirishingiz\n"
-            "• 📋 Botning o'zida Qora ro'yxatni jonli ko'rib borishingiz\n"
-            "• 🚨 Firibgar yoki muammoli shaxslar ustidan dalillar bilan shikoyat yuborishingiz\n"
-            "• 🛡 50+ savdo bilan tasdiqlangan Reseller/Garant profili olishingiz\n"
+            "• ⚡️ Savdodan oldin shaxsni (ID, @username, karta, telefon) tekshirishingiz\n"
+            "• 🗂 Botning o'zida Qora ro'yxatni jonli ko'rib borishingiz\n"
+            "• 🔥 Firibgar yoki muammoli shaxslar ustidan dalillar bilan shikoyat yuborishingiz\n"
+            "• ⚜️ 50+ savdo bilan tasdiqlangan Reseller/Garant profili olishingiz\n"
             "• 🏆 Oy va yil nominatsiyalarida ovoz berishingiz\n"
-            "• ⚖️ Qora ro'yxat bo'yicha apellyatsiya topshirishingiz mumkin.\n\n"
+            "• 💎 Do'stlarni taklif qilib, sovrinli o'rinlar uchun kurashishingiz mumkin.\n\n"
             "📊 <b>Baza holati:</b> {bl_count} ta qora ro'yxat | {prof_count} ta tasdiqlangan profil\n\n"
-            "Kerakli bo'limni tanlang 👇"
+            "Kerakli bo'limni tanlang ✨"
         ),
         "help": (
-            "ℹ️ <b>@uzscambase Qoidalari va Yordam</b>\n\n"
-            "1️⃣ <b>Tekshiruv va Qora ro'yxat:</b> Xavfsizlik uchun karta va telefon raqamlari yashirilgan holda ko'rsatiladi, lekin qidiruvda to'liq raqam bo'yicha ham topiladi.\n"
-            "2️⃣ <b>Shikoyat yuborish:</b> Faqat haqiqiy dalillar (chek, skrinshot) bilan ariza yuboring.\n"
+            "✨ <b>@uzscambase Qoidalari va Yordam</b>\n\n"
+            "1️⃣ <b>Tekshiruv:</b> Xavfsizlik uchun karta va telefon raqamlari yashirilgan holda ko'rsatiladi.\n"
+            "2️⃣ <b>Shikoyat:</b> Faqat haqiqiy dalillar (chek, skrinshot) bilan ariza yuboring.\n"
             "3️⃣ <b>Reseller profili:</b> Kamida <b>{min_trades}+</b> savdo dalillarini taqdim etish zarur.\n"
             "4️⃣ <b>Apellyatsiya:</b> Muammo hal qilingan bo'lsa, kelishuv dalillari bilan apellyatsiya yuboring.\n"
-            "5️⃣ <b>Tilni o'zgartirish:</b> /lang buyrug'i yoki 🌐 tugmasi orqali.\n\n"
+            "5️⃣ <b>Til:</b> /lang buyrug'i yoki 🌐 tugmasi orqali.\n\n"
             "📢 Rasmiy kanal: {channel_url}"
         ),
-        "cancelled": "❌ Jarayon bekor qilindi.",
+        "referral_info": (
+            "💎 <b>Referal dasturi va Top reyting</b>\n\n"
+            "🛡 <i>Bot maksimal darajada scam holatlarning oldini olish uchun harakat qilmoqda — siz ham o'z hissangizni qo'shing!</i>\n\n"
+            "🏆 <b>Eng ko'p odam qo'shganlar taqdirlanadi:</b>\n"
+            "🥇 Top-1: <b>200,000 UZS</b>\n"
+            "🥈 Top-2: <b>150,000 UZS</b>\n"
+            "🥉 Top-3: <b>100,000 UZS</b>\n\n"
+            "🔗 <b>Sizning referal linkingiz:</b>\n<code>{ref_link}</code>\n\n"
+            "🎯 <b>Siz qo'shganlar (tasdiqlangan):</b> <b>{ref_count}</b> ta\n"
+            "<i>⚠️ Har bir qo'shilgan foydalanuvchi bot aytgan kanal va guruhlarga obuna bo'lishi shart, aks holda referal hisobiga kirmaydi.</i>\n\n"
+            "👑 <b>TOP Referallar:</b>\n{leaderboard}"
+        ),
+        "ref_new_bonus": "💎 Tabriklaymiz! Sizning referal linkingiz orqali yangi foydalanuvchi barcha kanallarga obuna bo'ldi!\n🎯 Jami tasdiqlangan referallaringiz: <b>{count}</b> ta",
+        "cancelled": "✖️ Jarayon bekor qilindi.",
         "cancelled_short": "Bekor qilindi",
-        "not_subscribed": "❌ Hali kanalga obuna bo'lmagansiz!",
-        "subscribed_ok": "✅ Obuna tasdiqlandi!",
-        "subscribed_welcome": "✅ Obunangiz tasdiqlandi! Endi botning barcha imkoniyatlaridan foydalanishingiz mumkin.",
+        "not_subscribed": "🔐 Hali barcha kanal va guruhlarga obuna bo'lmagansiz!",
+        "subscribed_ok": "✨ Obuna tasdiqlandi!",
+        "subscribed_welcome": "✨ Obunangiz tasdiqlandi! Endi botning barcha VIP imkoniyatlaridan foydalanishingiz mumkin.",
         "not_found": "ℹ️ Ushbu yozuv topilmadi yoki bazadan o'chirilgan.",
-        "report_category": "🚨 <b>Shikoyat toifasini tanlang:</b>",
+        "report_category": "🔥 <b>Shikoyat toifasini tanlang:</b>",
+        "contact_admin": "👑 <b>Administrator bilan bog'lanish:</b>\n\nSavol, taklif yoki tezkor yordam uchun:\n👉 @scambase_ad",
+        "rep_opt_prompt": "⚡️ <b>Ushbu shikoyat bo'yicha qanday yordam kerak?</b>",
+        "rep_opt_post": "📢 Kanalga hoziroq post qo'yishingizni xohlayman",
+        "rep_opt_help": "🤝 Hal qilishga amaliy yordam berishingizni xohlayman",
     },
     "en": {
-        "btn_search": "🔍 Search (Database)",
-        "btn_blacklist": "📋 Blacklist",
-        "btn_report": "🚨 Submit Report",
-        "btn_profiles": "🛡 Reseller / Admin Profiles",
-        "btn_nominations": "🏆 Nominations (Month / Year)",
+        "btn_search": "⚡️ Search (Database)",
+        "btn_blacklist": "🗂 Blacklist",
+        "btn_report": "🔥 Submit Report",
+        "btn_profiles": "⚜️ Resellers / Admins",
+        "btn_nominations": "🏆 Nominations",
         "btn_appeal": "⚖️ Appeal",
-        "btn_help": "ℹ️ Rules & Help",
+        "btn_referral": "💎 Referral / Top",
+        "btn_help": "✨ Rules & Help",
+        "btn_contact": "👑 Contact Admin",
         "btn_lang": "🌐 Language",
-        "btn_admin_panel": "⚙️ Admin Panel",
-        "btn_cancel": "❌ Cancel",
+        "btn_admin_panel": "👑 Admin Panel",
+        "btn_cancel": "✖️ Cancel",
         "btn_skip": "⏭ Skip",
-        "btn_done": "✅ Done, continue",
-        "choose_lang": "🌐 <b>Please select your language:</b>",
-        "lang_saved": "✅ Language updated: <b>{lang_name}</b>",
+        "btn_done": "✨ Done, continue",
+        "choose_lang": "🌐 <b>Please select your language first:</b>",
+        "lang_saved": "✨ Language selected: <b>{lang_name}</b>",
         "welcome": (
-            "🛡 <b>@uzscambase — Official Verification & Blacklist Bot</b>\n\n"
+            "👑 <b>@uzscambase — VIP Verification & Blacklist Bot</b>\n\n"
             "With this bot you can:\n"
-            "• 🔍 Check a person (ID, @username, card, phone) before trading\n"
-            "• 📋 Browse the live Blacklist right inside the bot\n"
-            "• 🚨 Report scammers with proof and screenshots\n"
-            "• 🛡 Get a verified Reseller/Escrow profile with 50+ trades\n"
+            "• ⚡️ Check a person (ID, @username, card, phone) before trading\n"
+            "• 🗂 Browse the live Blacklist inside the bot\n"
+            "• 🔥 Report scammers with proof and screenshots\n"
+            "• ⚜️ Get a verified Reseller/Escrow profile (50+ trades)\n"
             "• 🏆 Vote in monthly and yearly nominations\n"
-            "• ⚖️ Submit an appeal for a blacklist entry.\n\n"
+            "• 💎 Invite friends and win cash prizes.\n\n"
             "📊 <b>Database:</b> {bl_count} blacklisted | {prof_count} verified profiles\n\n"
-            "Choose a section below 👇"
+            "Choose a section below ✨"
         ),
         "help": (
-            "ℹ️ <b>@uzscambase Rules & Help</b>\n\n"
-            "1️⃣ <b>Search & Blacklist:</b> Sensitive numbers are masked for safety, but searchable by full number.\n"
-            "2️⃣ <b>Reports:</b> Only submit real evidence (receipts, chat screenshots).\n"
+            "✨ <b>@uzscambase Rules & Help</b>\n\n"
+            "1️⃣ <b>Search:</b> Sensitive numbers are masked for safety.\n"
+            "2️⃣ <b>Reports:</b> Submit only real evidence (receipts, screenshots).\n"
             "3️⃣ <b>Reseller Profile:</b> Requires at least <b>{min_trades}+</b> verified trades.\n"
-            "4️⃣ <b>Appeals:</b> If an issue is resolved, submit an appeal with proof.\n"
+            "4️⃣ <b>Appeals:</b> If resolved, submit an appeal with proof.\n"
             "5️⃣ <b>Language:</b> Use /lang or the 🌐 button anytime.\n\n"
             "📢 Official channel: {channel_url}"
         ),
-        "cancelled": "❌ Action cancelled.",
+        "referral_info": (
+            "💎 <b>Referral Program & Top Leaderboard</b>\n\n"
+            "🛡 <i>The bot works hard to prevent scams — contribute and invite others too!</i>\n\n"
+            "🏆 <b>Top inviters win prizes:</b>\n"
+            "🥇 Top-1: <b>200,000 UZS</b>\n"
+            "🥈 Top-2: <b>150,000 UZS</b>\n"
+            "🥉 Top-3: <b>100,000 UZS</b>\n\n"
+            "🔗 <b>Your referral link:</b>\n<code>{ref_link}</code>\n\n"
+            "🎯 <b>Your verified referrals:</b> <b>{ref_count}</b>\n"
+            "<i>⚠️ Referred users must subscribe to all required channels & groups to count.</i>\n\n"
+            "👑 <b>TOP Referrals:</b>\n{leaderboard}"
+        ),
+        "ref_new_bonus": "💎 Congrats! A user you invited subscribed to all required channels!\n🎯 Your total verified referrals: <b>{count}</b>",
+        "cancelled": "✖️ Action cancelled.",
         "cancelled_short": "Cancelled",
-        "not_subscribed": "❌ You haven't subscribed to the channel yet!",
-        "subscribed_ok": "✅ Subscription confirmed!",
-        "subscribed_welcome": "✅ Subscription confirmed! You can now use all features of the bot.",
-        "not_found": "ℹ️ Entry not found or removed from the database.",
-        "report_category": "🚨 <b>Select report category:</b>",
+        "not_subscribed": "🔐 You haven't subscribed to all required channels yet!",
+        "subscribed_ok": "✨ Subscription confirmed!",
+        "subscribed_welcome": "✨ Subscription confirmed! You can now use all VIP features.",
+        "not_found": "ℹ️ Entry not found or removed.",
+        "report_category": "🔥 <b>Select report category:</b>",
+        "contact_admin": "👑 <b>Contact Administrator:</b>\n\nFor questions, proposals or urgent help:\n👉 @scambase_ad",
+        "rep_opt_prompt": "⚡️ <b>How would you like us to handle this report?</b>",
+        "rep_opt_post": "📢 Please post to the channel immediately",
+        "rep_opt_help": "🤝 Please provide practical help to resolve it",
     },
     "ru": {
-        "btn_search": "🔍 Проверить (База)",
-        "btn_blacklist": "📋 Чёрный список",
-        "btn_report": "🚨 Подать жалобу",
-        "btn_profiles": "🛡 Профили Reseller / Admin",
-        "btn_nominations": "🏆 Номинации (Месяц / Год)",
+        "btn_search": "⚡️ Проверить (База)",
+        "btn_blacklist": "🗂 Чёрный список",
+        "btn_report": "🔥 Подать жалобу",
+        "btn_profiles": "⚜️ Reseller / Админы",
+        "btn_nominations": "🏆 Номинации",
         "btn_appeal": "⚖️ Апелляция",
-        "btn_help": "ℹ️ Правила и помощь",
+        "btn_referral": "💎 Реферал / Топ",
+        "btn_help": "✨ Правила и помощь",
+        "btn_contact": "👑 Связь с админом",
         "btn_lang": "🌐 Язык / Language",
-        "btn_admin_panel": "⚙️ Админ-панель",
-        "btn_cancel": "❌ Отмена",
+        "btn_admin_panel": "👑 Админ-панель",
+        "btn_cancel": "✖️ Отмена",
         "btn_skip": "⏭ Пропустить",
-        "btn_done": "✅ Готово, продолжить",
-        "choose_lang": "🌐 <b>Выберите язык:</b>",
-        "lang_saved": "✅ Язык изменён: <b>{lang_name}</b>",
+        "btn_done": "✨ Готово, продолжить",
+        "choose_lang": "🌐 <b>Сначала выберите язык:</b>",
+        "lang_saved": "✨ Язык выбран: <b>{lang_name}</b>",
         "welcome": (
-            "🛡 <b>@uzscambase — Официальный бот проверки и чёрного списка</b>\n\n"
+            "👑 <b>@uzscambase — VIP бот проверки и чёрного списка</b>\n\n"
             "С помощью этого бота вы можете:\n"
-            "• 🔍 Проверить человека (ID, @username, карта, телефон) перед сделкой\n"
-            "• 📋 Просматривать чёрный список прямо в боте\n"
-            "• 🚨 Подать жалобу на мошенников с доказательствами\n"
-            "• 🛡 Получить проверенный профиль Reseller/Гаранта (50+ сделок)\n"
+            "• ⚡️ Проверить человека (ID, @username, карта, телефон) перед сделкой\n"
+            "• 🗂 Просматривать чёрный список прямо в боте\n"
+            "• 🔥 Подать жалобу на мошенников с доказательствами\n"
+            "• ⚜️ Получить проверенный профиль Reseller/Гаранта (50+ сделок)\n"
             "• 🏆 Голосовать в номинациях месяца и года\n"
-            "• ⚖️ Подать апелляцию по записи в чёрном списке.\n\n"
+            "• 💎 Приглашать друзей и выигрывать призы.\n\n"
             "📊 <b>База данных:</b> {bl_count} в ЧС | {prof_count} проверенных профилей\n\n"
-            "Выберите нужный раздел 👇"
+            "Выберите нужный раздел ✨"
         ),
         "help": (
-            "ℹ️ <b>Правила и помощь @uzscambase</b>\n\n"
-            "1️⃣ <b>Проверка и ЧС:</b> Номера карт и телефонов скрыты для безопасности, но ищутся по полному номеру.\n"
-            "2️⃣ <b>Жалобы:</b> Отправляйте только реальные доказательства (чеки, скриншоты).\n"
-            "3️⃣ <b>Профиль Reseller:</b> Требуется минимум <b>{min_trades}+</b> подтверждённых сделок.\n"
-            "4️⃣ <b>Апелляция:</b> Если проблема решена, подайте апелляцию с доказательствами.\n"
-            "5️⃣ <b>Смена языка:</b> Команда /lang или кнопка 🌐.\n\n"
+            "✨ <b>Правила и помощь @uzscambase</b>\n\n"
+            "1️⃣ <b>Проверка:</b> Номера карт и телефонов скрыты для безопасности.\n"
+            "2️⃣ <b>Жалобы:</b> Отправляйте только реальные доказательства.\n"
+            "3️⃣ <b>Профиль Reseller:</b> Требуется минимум <b>{min_trades}+</b> сделок.\n"
+            "4️⃣ <b>Апелляция:</b> Если проблема решена, подайте апелляцию.\n"
+            "5️⃣ <b>Язык:</b> Команда /lang или кнопка 🌐.\n\n"
             "📢 Официальный канал: {channel_url}"
         ),
-        "cancelled": "❌ Действие отменено.",
+        "referral_info": (
+            "💎 <b>Реферальная программа и Топ</b>\n\n"
+            "🛡 <i>Бот максимально старается предотвратить мошенничество — внесите и свой вклад!</i>\n\n"
+            "🏆 <b>Призы для лучших:</b>\n"
+            "🥇 Top-1: <b>200,000 UZS</b>\n"
+            "🥈 Top-2: <b>150,000 UZS</b>\n"
+            "🥉 Top-3: <b>100,000 UZS</b>\n\n"
+            "🔗 <b>Ваша реферальная ссылка:</b>\n<code>{ref_link}</code>\n\n"
+            "🎯 <b>Ваши подтверждённые рефералы:</b> <b>{ref_count}</b>\n"
+            "<i>⚠️ Пользователь должен подписаться на все обязательные каналы и группы, иначе реферал не засчитается.</i>\n\n"
+            "👑 <b>ТОП Рефералы:</b>\n{leaderboard}"
+        ),
+        "ref_new_bonus": "💎 Поздравляем! Приглашённый пользователь подписался на все каналы!\n🎯 Всего подтверждённых рефералов: <b>{count}</b>",
+        "cancelled": "✖️ Действие отменено.",
         "cancelled_short": "Отменено",
-        "not_subscribed": "❌ Вы ещё не подписались на канал!",
-        "subscribed_ok": "✅ Подписка подтверждена!",
-        "subscribed_welcome": "✅ Подписка подтверждена! Теперь вам доступны все функции бота.",
-        "not_found": "ℹ️ Запись не найдена или удалена из базы.",
-        "report_category": "🚨 <b>Выберите категорию жалобы:</b>",
+        "not_subscribed": "🔐 Вы ещё не подписались на все каналы и группы!",
+        "subscribed_ok": "✨ Подписка подтверждена!",
+        "subscribed_welcome": "✨ Подписка подтверждена! Теперь доступны все VIP функции.",
+        "not_found": "ℹ️ Запись не найдена или удалена.",
+        "report_category": "🔥 <b>Выберите категорию жалобы:</b>",
+        "contact_admin": "👑 <b>Связаться с администратором:</b>\n\nПо вопросам, предложениям и срочной помощи:\n👉 @scambase_ad",
+        "rep_opt_prompt": "⚡️ <b>Какая помощь нужна по этой жалобе?</b>",
+        "rep_opt_post": "📢 Опубликовать пост в канале прямо сейчас",
+        "rep_opt_help": "🤝 Практическая помощь в решении проблемы",
     },
     "ar": {
-        "btn_search": "🔍 بحث (القاعدة)",
-        "btn_blacklist": "📋 القائمة السوداء",
-        "btn_report": "🚨 إرسال بلاغ",
-        "btn_profiles": "🛡 ملفات البائعين / المشرفين",
-        "btn_nominations": "🏆 الترشيحات (شهر / سنة)",
+        "btn_search": "⚡️ بحث (القاعدة)",
+        "btn_blacklist": "🗂 القائمة السوداء",
+        "btn_report": "🔥 إرسال بلاغ",
+        "btn_profiles": "⚜️ البائعون / المشرفون",
+        "btn_nominations": "🏆 الترشيحات",
         "btn_appeal": "⚖️ استئناف",
-        "btn_help": "ℹ️ القواعد والمساعدة",
+        "btn_referral": "💎 الإحالة / الأفضل",
+        "btn_help": "✨ القواعد والمساعدة",
+        "btn_contact": "👑 تواصل مع المشرف",
         "btn_lang": "🌐 اللغة / Language",
-        "btn_admin_panel": "⚙️ لوحة المشرف",
-        "btn_cancel": "❌ إلغاء",
+        "btn_admin_panel": "👑 لوحة المشرف",
+        "btn_cancel": "✖️ إلغاء",
         "btn_skip": "⏭ تخطي",
-        "btn_done": "✅ تم، متابعة",
-        "choose_lang": "🌐 <b>اختر لغتك:</b>",
-        "lang_saved": "✅ تم تغيير اللغة: <b>{lang_name}</b>",
+        "btn_done": "✨ تم، متابعة",
+        "choose_lang": "🌐 <b>اختر لغتك أولاً:</b>",
+        "lang_saved": "✨ تم اختيار اللغة: <b>{lang_name}</b>",
         "welcome": (
-            "🛡 <b>@uzscambase — بوت التحقق والقائمة السوداء الرسمي</b>\n\n"
-            "يمكنك عبر هذا البوت:\n"
-            "• 🔍 التحقق من الشخص (ID، اسم المستخدم، بطاقة، هاتف) قبل التعامل\n"
-            "• 📋 تصفح القائمة السوداء مباشرة داخل البوت\n"
-            "• 🚨 الإبلاغ عن المحتالين مع الأدلة\n"
-            "• 🛡 الحصول على ملف موثق مع أكثر من 50 صفقة\n"
-            "• 🏆 التصويت في ترشيحات الشهر والسنة\n"
-            "• ⚖️ تقديم استئناف لإزالة سجل.\n\n"
-            "📊 <b>حالة القاعدة:</b> {bl_count} في القائمة السوداء | {prof_count} ملف موثق\n\n"
-            "اختر القسم المطلوب 👇"
+            "👑 <b>@uzscambase — بوت VIP للتحقق والقائمة السوداء</b>\n\n"
+            "📊 <b>القاعدة:</b> {bl_count} في القائمة السوداء | {prof_count} ملف موثق\n\n"
+            "اختر القسم المطلوب ✨"
         ),
-        "help": (
-            "ℹ️ <b>قواعد ومساعدة @uzscambase</b>\n\n"
-            "1️⃣ <b>البحث:</b> يتم إخفاء الأرقام الحساسة للحماية ويمكن البحث بالرقم الكامل.\n"
-            "2️⃣ <b>البلاغات:</b> أرسل فقط أدلة حقيقية (إيصالات ولقطات شاشة).\n"
-            "3️⃣ <b>ملف البائع:</b> يتطلب <b>{min_trades}+</b> صفقة موثقة على الأقل.\n"
-            "4️⃣ <b>الاستئناف:</b> إذا تم حل المشكلة، أرسل استئنافاً مع الأدلة.\n"
-            "5️⃣ <b>اللغة:</b> عبر الأمر /lang أو زر 🌐.\n\n"
-            "📢 القناة الرسمية: {channel_url}"
+        "help": "✨ <b>قواعد ومساعدة @uzscambase</b>\n\n📢 القناة الرسمية: {channel_url}",
+        "referral_info": (
+            "💎 <b>برنامج الإحالة وأفضل الأعضاء</b>\n\n"
+            "🛡 <i>يعمل البوت بأقصى طاقته لمنع الاحتيال — ساهم معنا!</i>\n\n"
+            "🥇 Top-1: <b>200,000 UZS</b>\n🥈 Top-2: <b>150,000 UZS</b>\n🥉 Top-3: <b>100,000 UZS</b>\n\n"
+            "🔗 <code>{ref_link}</code>\n🎯 عدد إحالاتك المؤكدة: <b>{ref_count}</b>\n\n👑 <b>TOP:</b>\n{leaderboard}"
         ),
-        "cancelled": "❌ تم إلغاء العملية.",
+        "ref_new_bonus": "💎 مبروك! تم تأكيد إحالة جديدة! المجموع: <b>{count}</b>",
+        "cancelled": "✖️ تم إلغاء العملية.",
         "cancelled_short": "تم الإلغاء",
-        "not_subscribed": "❌ لم تشترك في القناة بعد!",
-        "subscribed_ok": "✅ تم تأكيد الاشتراك!",
-        "subscribed_welcome": "✅ تم تأكيد اشتراكك! يمكنك الآن استخدام جميع ميزات البوت.",
+        "not_subscribed": "🔐 يرجى الاشتراك في جميع القنوات والمجموعات!",
+        "subscribed_ok": "✨ تم تأكيد الاشتراك!",
+        "subscribed_welcome": "✨ تم تأكيد اشتراكك! يمكنك استخدام البوت الآن.",
         "not_found": "ℹ️ لم يتم العثور على السجل.",
-        "report_category": "🚨 <b>اختر فئة البلاغ:</b>",
+        "report_category": "🔥 <b>اختر فئة البلاغ:</b>",
+        "contact_admin": "👑 <b>تواصل مع المشرف:</b>\n\n👉 @scambase_ad",
+        "rep_opt_prompt": "⚡️ <b>ما المساعدة التي تريدها؟</b>",
+        "rep_opt_post": "📢 نشر في القناة فوراً",
+        "rep_opt_help": "🤝 مساعدة عملية لحل المشكلة",
     },
     "de": {
-        "btn_search": "🔍 Prüfen (Datenbank)",
-        "btn_blacklist": "📋 Blacklist",
-        "btn_report": "🚨 Meldung senden",
-        "btn_profiles": "🛡 Reseller / Admin Profile",
-        "btn_nominations": "🏆 Nominierungen (Monat / Jahr)",
+        "btn_search": "⚡️ Prüfen (Datenbank)",
+        "btn_blacklist": "🗂 Blacklist",
+        "btn_report": "🔥 Meldung senden",
+        "btn_profiles": "⚜️ Reseller / Admins",
+        "btn_nominations": "🏆 Nominierungen",
         "btn_appeal": "⚖️ Einspruch",
-        "btn_help": "ℹ️ Regeln & Hilfe",
+        "btn_referral": "💎 Empfehlung / Top",
+        "btn_help": "✨ Regeln & Hilfe",
+        "btn_contact": "👑 Admin kontaktieren",
         "btn_lang": "🌐 Sprache / Language",
-        "btn_admin_panel": "⚙️ Admin-Panel",
-        "btn_cancel": "❌ Abbrechen",
+        "btn_admin_panel": "👑 Admin-Panel",
+        "btn_cancel": "✖️ Abbrechen",
         "btn_skip": "⏭ Überspringen",
-        "btn_done": "✅ Fertig, weiter",
-        "choose_lang": "🌐 <b>Bitte wählen Sie Ihre Sprache:</b>",
-        "lang_saved": "✅ Sprache geändert: <b>{lang_name}</b>",
+        "btn_done": "✨ Fertig, weiter",
+        "choose_lang": "🌐 <b>Bitte wählen Sie zuerst Ihre Sprache:</b>",
+        "lang_saved": "✨ Sprache gewählt: <b>{lang_name}</b>",
         "welcome": (
-            "🛡 <b>@uzscambase — Offizieller Prüf- & Blacklist-Bot</b>\n\n"
-            "Mit diesem Bot können Sie:\n"
-            "• 🔍 Personen (ID, @username, Karte, Telefon) vor dem Handel prüfen\n"
-            "• 📋 Die aktuelle Blacklist direkt im Bot durchsuchen\n"
-            "• 🚨 Betrüger mit Beweisen melden\n"
-            "• 🛡 Ein verifiziertes Reseller-Profil (50+ Trades) erhalten\n"
-            "• 🏆 In Monats- und Jahresnominierungen abstimmen\n"
-            "• ⚖️ Einspruch gegen einen Eintrag einlegen.\n\n"
+            "👑 <b>@uzscambase — VIP Prüf- & Blacklist-Bot</b>\n\n"
             "📊 <b>Datenbank:</b> {bl_count} Einträge | {prof_count} verifizierte Profile\n\n"
-            "Wählen Sie einen Bereich 👇"
+            "Wählen Sie einen Bereich ✨"
         ),
-        "help": (
-            "ℹ️ <b>@uzscambase Regeln & Hilfe</b>\n\n"
-            "1️⃣ <b>Suche:</b> Sensible Nummern werden maskiert angezeigt, sind aber vollständig suchbar.\n"
-            "2️⃣ <b>Meldungen:</b> Bitte nur echte Beweise (Belege, Screenshots) senden.\n"
-            "3️⃣ <b>Reseller-Profil:</b> Mindestens <b>{min_trades}+</b> verifizierte Trades erforderlich.\n"
-            "4️⃣ <b>Einspruch:</b> Bei gelöstem Problem bitte mit Nachweisen einreichen.\n"
-            "5️⃣ <b>Sprache:</b> Über /lang oder die 🌐 Taste ändern.\n\n"
-            "📢 Offizieller Kanal: {channel_url}"
+        "help": "✨ <b>@uzscambase Regeln & Hilfe</b>\n\n📢 Offizieller Kanal: {channel_url}",
+        "referral_info": (
+            "💎 <b>Empfehlungsprogramm & Top</b>\n\n"
+            "🛡 <i>Der Bot verhindert Betrug — tragen auch Sie dazu bei!</i>\n\n"
+            "🥇 Top-1: <b>200,000 UZS</b>\n🥈 Top-2: <b>150,000 UZS</b>\n🥉 Top-3: <b>100,000 UZS</b>\n\n"
+            "🔗 <code>{ref_link}</code>\n🎯 Bestätigte Einladungen: <b>{ref_count}</b>\n\n👑 <b>TOP:</b>\n{leaderboard}"
         ),
-        "cancelled": "❌ Vorgang abgebrochen.",
+        "ref_new_bonus": "💎 Glückwunsch! Neue bestätigte Einladung! Gesamt: <b>{count}</b>",
+        "cancelled": "✖️ Vorgang abgebrochen.",
         "cancelled_short": "Abgebrochen",
-        "not_subscribed": "❌ Sie haben den Kanal noch nicht abonniert!",
-        "subscribed_ok": "✅ Abo bestätigt!",
-        "subscribed_welcome": "✅ Abo bestätigt! Sie können nun alle Funktionen nutzen.",
-        "not_found": "ℹ️ Eintrag nicht gefunden oder gelöscht.",
-        "report_category": "🚨 <b>Wählen Sie die Kategorie:</b>",
+        "not_subscribed": "🔐 Bitte abonnieren Sie zuerst alle Kanäle und Gruppen!",
+        "subscribed_ok": "✨ Abo bestätigt!",
+        "subscribed_welcome": "✨ Abo bestätigt! Sie können nun alle VIP-Funktionen nutzen.",
+        "not_found": "ℹ️ Eintrag nicht gefunden.",
+        "report_category": "🔥 <b>Wählen Sie die Kategorie:</b>",
+        "contact_admin": "👑 <b>Administrator kontaktieren:</b>\n\n👉 @scambase_ad",
+        "rep_opt_prompt": "⚡️ <b>Wie sollen wir vorgehen?</b>",
+        "rep_opt_post": "📢 Sofort im Kanal veröffentlichen",
+        "rep_opt_help": "🤝 Praktische Hilfe zur Lösung",
     },
     "tg": {
-        "btn_search": "🔍 Санҷиш (База)",
-        "btn_blacklist": "📋 Рӯйхати сиёҳ",
-        "btn_report": "🚨 Шикоят фиристодан",
-        "btn_profiles": "🛡 Профилҳои Reseller / Admin",
-        "btn_nominations": "🏆 Номинатсияҳо (Моҳ / Сол)",
+        "btn_search": "⚡️ Санҷиш (База)",
+        "btn_blacklist": "🗂 Рӯйхати сиёҳ",
+        "btn_report": "🔥 Шикоят фиристодан",
+        "btn_profiles": "⚜️ Reseller / Админҳо",
+        "btn_nominations": "🏆 Номинатсияҳо",
         "btn_appeal": "⚖️ Апеллятсия",
-        "btn_help": "ℹ️ Қоидаҳо ва Ёрӣ",
+        "btn_referral": "💎 Реферал / Топ",
+        "btn_help": "✨ Қоидаҳо ва Ёрӣ",
+        "btn_contact": "👑 Тамос бо админ",
         "btn_lang": "🌐 Забон / Language",
-        "btn_admin_panel": "⚙️ Панели админ",
-        "btn_cancel": "❌ Бекор кардан",
+        "btn_admin_panel": "👑 Панели админ",
+        "btn_cancel": "✖️ Бекор кардан",
         "btn_skip": "⏭ Гузарондан",
-        "btn_done": "✅ Тайёр, давом додан",
-        "choose_lang": "🌐 <b>Забони лозимиро интихоб кунед:</b>",
-        "lang_saved": "✅ Забон иваз шуд: <b>{lang_name}</b>",
+        "btn_done": "✨ Тайёр, давом додан",
+        "choose_lang": "🌐 <b>Аввал забонро интихоб кунед:</b>",
+        "lang_saved": "✨ Забон интихоб шуд: <b>{lang_name}</b>",
         "welcome": (
-            "🛡 <b>@uzscambase — Боти расмии санҷиш ва рӯйхати сиёҳ</b>\n\n"
-            "Тавассути ин бот шумо метавонед:\n"
-            "• 🔍 Пеш аз савдо шахсро (ID, @username, корт, телефон) санҷед\n"
-            "• 📋 Рӯйхати сиёҳро мустақиман дар бот бинед\n"
-            "• 🚨 Бо далелҳо дар бораи қаллобон шикоят фиристед\n"
-            "• 🛡 Профили тасдиқшудаи Reseller/Гарант гиред (50+ савдо)\n"
-            "• 🏆 Дар номинатсияҳои моҳу сол овоз диҳед\n"
-            "• ⚖️ Апеллятсия пешниҳод кунед.\n\n"
-            "📊 <b>Ҳолати база:</b> {bl_count} дар рӯйхати сиёҳ | {prof_count} профили тасдиқшуда\n\n"
-            "Бахши лозимиро интихоб кунед 👇"
+            "👑 <b>@uzscambase — Боти VIP санҷиш ва рӯйхати сиёҳ</b>\n\n"
+            "📊 <b>База:</b> {bl_count} дар рӯйхати сиёҳ | {prof_count} профил\n\n"
+            "Бахши лозимиро интихоб кунед ✨"
         ),
-        "help": (
-            "ℹ️ <b>Қоидаҳо ва ёрии @uzscambase</b>\n\n"
-            "1️⃣ <b>Санҷиш:</b> Рақамҳои ҳассос барои бехатарӣ пинҳон карда мешаванд.\n"
-            "2️⃣ <b>Шикоят:</b> Танҳо далелҳои воқеӣ (чек, скриншот) фиристед.\n"
-            "3️⃣ <b>Профили Reseller:</b> Ҳадди ақал <b>{min_trades}+</b> савдо лозим аст.\n"
-            "4️⃣ <b>Апеллятсия:</b> Агар мушкил ҳал шуда бошад, бо далел фиристед.\n"
-            "5️⃣ <b>Забон:</b> Тавассути /lang ё тугмаи 🌐.\n\n"
-            "📢 Канали расмӣ: {channel_url}"
+        "help": "✨ <b>Қоидаҳо ва ёрии @uzscambase</b>\n\n📢 Канали расмӣ: {channel_url}",
+        "referral_info": (
+            "💎 <b>Барномаи рефералӣ ва Топ</b>\n\n"
+            "🛡 <i>Бот барои пешгирии қаллобӣ кӯшиш мекунад — шумо низ саҳм гузоред!</i>\n\n"
+            "🥇 Top-1: <b>200,000 UZS</b>\n🥈 Top-2: <b>150,000 UZS</b>\n🥉 Top-3: <b>100,000 UZS</b>\n\n"
+            "🔗 <code>{ref_link}</code>\n🎯 Тасдиқшуда: <b>{ref_count}</b>\n\n👑 <b>TOP:</b>\n{leaderboard}"
         ),
-        "cancelled": "❌ Амал бекор карда шуд.",
+        "ref_new_bonus": "💎 Табрик! Реферали нав тасдиқ шуд! Ҳамагӣ: <b>{count}</b>",
+        "cancelled": "✖️ Амал бекор карда шуд.",
         "cancelled_short": "Бекор шуд",
-        "not_subscribed": "❌ Шумо ҳанӯз ба канал обуна нашудаед!",
-        "subscribed_ok": "✅ Обуна тасдиқ шуд!",
-        "subscribed_welcome": "✅ Обуна тасдиқ шуд! Акнун метавонед аз ҳамаи имкониятҳои бот истифода баред.",
+        "not_subscribed": "🔐 Лутфан ба ҳамаи каналҳо ва гурӯҳҳо обуна шавед!",
+        "subscribed_ok": "✨ Обуна тасдиқ шуд!",
+        "subscribed_welcome": "✨ Обуна тасдиқ шуд! Акнун метавонед истифода баред.",
         "not_found": "ℹ️ Сабт ёфт нашуд.",
-        "report_category": "🚨 <b>Категорияи шикоятро интихоб кунед:</b>",
+        "report_category": "🔥 <b>Категорияи шикоятро интихоб кунед:</b>",
+        "contact_admin": "👑 <b>Тамос бо администратор:</b>\n\n👉 @scambase_ad",
+        "rep_opt_prompt": "⚡️ <b>Чӣ гуна кӯмак лозим аст?</b>",
+        "rep_opt_post": "📢 Ҳозир дар канал ҷойгир кунед",
+        "rep_opt_help": "🤝 Кӯмаки амалӣ барои ҳалли мушкил",
     },
     "zh": {
-        "btn_search": "🔍 查询（数据库）",
-        "btn_blacklist": "📋 黑名单",
-        "btn_report": "🚨 提交举报",
-        "btn_profiles": "🛡 认证卖家 / 担保",
-        "btn_nominations": "🏆 评选（月度 / 年度）",
+        "btn_search": "⚡️ 查询（数据库）",
+        "btn_blacklist": "🗂 黑名单",
+        "btn_report": "🔥 提交举报",
+        "btn_profiles": "⚜️ 认证卖家 / 担保",
+        "btn_nominations": "🏆 评选",
         "btn_appeal": "⚖️ 申诉",
-        "btn_help": "ℹ️ 规则与帮助",
+        "btn_referral": "💎 邀请 / 排行榜",
+        "btn_help": "✨ 规则与帮助",
+        "btn_contact": "👑 联系管理员",
         "btn_lang": "🌐 语言 / Language",
-        "btn_admin_panel": "⚙️ 管理面板",
-        "btn_cancel": "❌ 取消",
+        "btn_admin_panel": "👑 管理面板",
+        "btn_cancel": "✖️ 取消",
         "btn_skip": "⏭ 跳过",
-        "btn_done": "✅ 完成，继续",
-        "choose_lang": "🌐 <b>请选择您的语言：</b>",
-        "lang_saved": "✅ 语言已切换为：<b>{lang_name}</b>",
+        "btn_done": "✨ 完成，继续",
+        "choose_lang": "🌐 <b>请先选择您的语言：</b>",
+        "lang_saved": "✨ 已选择语言：<b>{lang_name}</b>",
         "welcome": (
-            "🛡 <b>@uzscambase — 官方查询与黑名单机器人</b>\n\n"
-            "通过本机器人您可以：\n"
-            "• 🔍 交易前查询对方（ID、@用户名、银行卡、电话）\n"
-            "• 📋 直接在机器人内浏览实时黑名单\n"
-            "• 🚨 提交带证据的诈骗举报\n"
-            "• 🛡 申请 50+ 笔交易认证的卖家/担保资料\n"
-            "• 🏆 参与月度与年度评选投票\n"
-            "• ⚖️ 提交黑名单申诉。\n\n"
-            "📊 <b>数据库状态：</b> {bl_count} 条黑名单 | {prof_count} 个认证资料\n\n"
-            "请选择功能 👇"
+            "👑 <b>@uzscambase — VIP 查询与黑名单机器人</b>\n\n"
+            "📊 <b>数据库：</b> {bl_count} 条黑名单 | {prof_count} 个认证资料\n\n"
+            "请选择功能 ✨"
         ),
-        "help": (
-            "ℹ️ <b>@uzscambase 规则与帮助</b>\n\n"
-            "1️⃣ <b>查询：</b> 敏感号码会脱敏显示，但支持完整号码搜索。\n"
-            "2️⃣ <b>举报：</b> 请仅提交真实证据（转账凭证、聊天截图）。\n"
-            "3️⃣ <b>认证资料：</b> 至少需要 <b>{min_trades}+</b> 笔已核实交易。\n"
-            "4️⃣ <b>申诉：</b> 如问题已解决，请附凭证提交申诉。\n"
-            "5️⃣ <b>切换语言：</b> 使用 /lang 或点击 🌐 按钮。\n\n"
-            "📢 官方频道：{channel_url}"
+        "help": "✨ <b>@uzscambase 规则与帮助</b>\n\n📢 官方频道：{channel_url}",
+        "referral_info": (
+            "💎 <b>邀请奖励与排行榜</b>\n\n"
+            "🛡 <i>机器人全力防范诈骗，欢迎贡献您的力量！</i>\n\n"
+            "🥇 Top-1: <b>200,000 UZS</b>\n🥈 Top-2: <b>150,000 UZS</b>\n🥉 Top-3: <b>100,000 UZS</b>\n\n"
+            "🔗 <code>{ref_link}</code>\n🎯 有效邀请：<b>{ref_count}</b>\n\n👑 <b>TOP:</b>\n{leaderboard}"
         ),
-        "cancelled": "❌ 操作已取消。",
+        "ref_new_bonus": "💎 恭喜！新增 1 位有效邀请！总计：<b>{count}</b>",
+        "cancelled": "✖️ 操作已取消。",
         "cancelled_short": "已取消",
-        "not_subscribed": "❌ 您尚未订阅频道！",
-        "subscribed_ok": "✅ 订阅已确认！",
-        "subscribed_welcome": "✅ 订阅已确认！现在可以使用全部功能。",
-        "not_found": "ℹ️ 未找到该记录或已被删除。",
-        "report_category": "🚨 <b>请选择举报类型：</b>",
+        "not_subscribed": "🔐 请先订阅所有必需的频道和群组！",
+        "subscribed_ok": "✨ 订阅已确认！",
+        "subscribed_welcome": "✨ 订阅已确认！现在可以使用全部 VIP 功能。",
+        "not_found": "ℹ️ 未找到该记录。",
+        "report_category": "🔥 <b>请选择举报类型：</b>",
+        "contact_admin": "👑 <b>联系管理员：</b>\n\n👉 @scambase_ad",
+        "rep_opt_prompt": "⚡️ <b>您希望我们如何处理？</b>",
+        "rep_opt_post": "📢 立即发布到频道",
+        "rep_opt_help": "🤝 提供实际协助解决",
     },
     "tr": {
-        "btn_search": "🔍 Sorgula (Veritabanı)",
-        "btn_blacklist": "📋 Kara Liste",
-        "btn_report": "🚨 Şikayet Gönder",
-        "btn_profiles": "🛡 Reseller / Admin Profilleri",
-        "btn_nominations": "🏆 Adaylıklar (Ay / Yıl)",
+        "btn_search": "⚡️ Sorgula (Veritabanı)",
+        "btn_blacklist": "🗂 Kara Liste",
+        "btn_report": "🔥 Şikayet Gönder",
+        "btn_profiles": "⚜️ Reseller / Adminler",
+        "btn_nominations": "🏆 Adaylıklar",
         "btn_appeal": "⚖️ İtiraz",
-        "btn_help": "ℹ️ Kurallar ve Yardım",
+        "btn_referral": "💎 Referans / Top",
+        "btn_help": "✨ Kurallar ve Yardım",
+        "btn_contact": "👑 Adminle İletişim",
         "btn_lang": "🌐 Dil / Language",
-        "btn_admin_panel": "⚙️ Admin Paneli",
-        "btn_cancel": "❌ İptal",
+        "btn_admin_panel": "👑 Admin Paneli",
+        "btn_cancel": "✖️ İptal",
         "btn_skip": "⏭ Atla",
-        "btn_done": "✅ Tamam, devam et",
-        "choose_lang": "🌐 <b>Lütfen dilinizi seçin:</b>",
-        "lang_saved": "✅ Dil değiştirildi: <b>{lang_name}</b>",
+        "btn_done": "✨ Tamam, devam et",
+        "choose_lang": "🌐 <b>Lütfen önce dilinizi seçin:</b>",
+        "lang_saved": "✨ Dil seçildi: <b>{lang_name}</b>",
         "welcome": (
-            "🛡 <b>@uzscambase — Resmi Doğrulama ve Kara Liste Botu</b>\n\n"
-            "Bu bot ile:\n"
-            "• 🔍 Ticaret öncesi kişiyi (ID, @username, kart, telefon) kontrol edebilir\n"
-            "• 📋 Kara listeyi doğrudan bot içinde görüntüleyebilir\n"
-            "• 🚨 Dolandırıcıları kanıtlarıyla şikayet edebilir\n"
-            "• 🛡 50+ işlemle onaylı Reseller/Garantör profili alabilir\n"
-            "• 🏆 Aylık ve yıllık adaylıklarda oy kullanabilir\n"
-            "• ⚖️ Kara liste kayıtlarına itiraz edebilirsiniz.\n\n"
+            "👑 <b>@uzscambase — VIP Doğrulama ve Kara Liste Botu</b>\n\n"
             "📊 <b>Veritabanı:</b> {bl_count} kara liste | {prof_count} onaylı profil\n\n"
-            "Bir bölüm seçin 👇"
+            "Bir bölüm seçin ✨"
         ),
-        "help": (
-            "ℹ️ <b>@uzscambase Kurallar ve Yardım</b>\n\n"
-            "1️⃣ <b>Sorgulama:</b> Hassas numaralar güvenlik için gizlenir ancak tam numarayla aranabilir.\n"
-            "2️⃣ <b>Şikayetler:</b> Yalnızca gerçek kanıtlar (dekont, ekran görüntüsü) gönderin.\n"
-            "3️⃣ <b>Reseller Profili:</b> En az <b>{min_trades}+</b> doğrulanmış işlem gerekir.\n"
-            "4️⃣ <b>İtiraz:</b> Sorun çözüldüyse kanıtlarıyla itiraz gönderin.\n"
-            "5️⃣ <b>Dil değiştirme:</b> /lang komutu veya 🌐 butonu ile.\n\n"
-            "📢 Resmi kanal: {channel_url}"
+        "help": "✨ <b>@uzscambase Kurallar ve Yardım</b>\n\n📢 Resmi kanal: {channel_url}",
+        "referral_info": (
+            "💎 <b>Referans Programı ve Top Sıralama</b>\n\n"
+            "🛡 <i>Bot dolandırıcılığı önlemek için çalışıyor — siz de katkıda bulunun!</i>\n\n"
+            "🥇 Top-1: <b>200,000 UZS</b>\n🥈 Top-2: <b>150,000 UZS</b>\n🥉 Top-3: <b>100,000 UZS</b>\n\n"
+            "🔗 <code>{ref_link}</code>\n🎯 Onaylı referanslarınız: <b>{ref_count}</b>\n\n👑 <b>TOP:</b>\n{leaderboard}"
         ),
-        "cancelled": "❌ İşlem iptal edildi.",
+        "ref_new_bonus": "💎 Tebrikler! Yeni onaylı referansınız var! Toplam: <b>{count}</b>",
+        "cancelled": "✖️ İşlem iptal edildi.",
         "cancelled_short": "İptal edildi",
-        "not_subscribed": "❌ Henüz kanala abone olmadınız!",
-        "subscribed_ok": "✅ Abonelik onaylandı!",
-        "subscribed_welcome": "✅ Aboneliğiniz onaylandı! Artık botun tüm özelliklerini kullanabilirsiniz.",
-        "not_found": "ℹ️ Kayıt bulunamadı veya silindi.",
-        "report_category": "🚨 <b>Şikayet kategorisini seçin:</b>",
+        "not_subscribed": "🔐 Önce tüm kanal ve gruplara abone olun!",
+        "subscribed_ok": "✨ Abonelik onaylandı!",
+        "subscribed_welcome": "✨ Aboneliğiniz onaylandı! Tüm VIP özellikler açık.",
+        "not_found": "ℹ️ Kayıt bulunamadı.",
+        "report_category": "🔥 <b>Şikayet kategorisini seçin:</b>",
+        "contact_admin": "👑 <b>Yönetici ile iletişim:</b>\n\n👉 @scambase_ad",
+        "rep_opt_prompt": "⚡️ <b>Nasıl yardımcı olmamızı istersiniz?</b>",
+        "rep_opt_post": "📢 Hemen kanalda paylaşın",
+        "rep_opt_help": "🤝 Çözüm için pratik yardım",
     },
 }
 

@@ -5,9 +5,9 @@ from aiogram.types import CallbackQuery, Message
 
 from config import Config
 from database.queries import Repository
-from keyboards.inline import admin_report_review_kb, report_category_kb, report_confirm_kb
+from keyboards.inline import admin_report_review_kb, report_action_kb, report_category_kb, report_confirm_kb
 from keyboards.reply import BTN_DONE, BTN_REPORT, BTN_SKIP, cancel_keyboard, main_menu_keyboard
-from utils.i18n import all_btn_texts
+from utils.i18n import DEFAULT_LANG, all_btn_texts, t
 from services.publisher import format_blacklist_text, send_evidence_media
 from states.forms import ReportState
 from utils.helpers import (
@@ -39,14 +39,32 @@ async def start_report(message: Message, state: FSMContext) -> None:
 
 
 @router.callback_query(ReportState.category, F.data.startswith("rep_cat:"))
-async def pick_category(callback: CallbackQuery, state: FSMContext) -> None:
+async def pick_category(callback: CallbackQuery, state: FSMContext, repo: Repository) -> None:
     category = callback.data.split(":", 1)[1]
     await state.update_data(category=category, evidence=[])
+    lang = await repo.get_setting(f"lang:{callback.from_user.id}", DEFAULT_LANG)
+    await callback.answer()
+    if callback.message:
+        await callback.message.answer(
+            t(lang, "rep_opt_prompt"),
+            reply_markup=report_action_kb(t(lang, "rep_opt_post"), t(lang, "rep_opt_help")),
+        )
+
+
+@router.callback_query(ReportState.category, F.data.startswith("rep_act:"))
+async def pick_report_action(callback: CallbackQuery, state: FSMContext, repo: Repository) -> None:
+    act = callback.data.split(":", 1)[1]
+    data = await state.get_data()
+    category = data.get("category", "scam")
+    lang = await repo.get_setting(f"lang:{callback.from_user.id}", DEFAULT_LANG)
+    action_label = t(lang, "rep_opt_post") if act == "post" else t(lang, "rep_opt_help")
+    await state.update_data(report_action=action_label)
     await state.set_state(ReportState.target_identity)
     await callback.answer()
     if callback.message:
         await callback.message.answer(
-            f"📌 Toifa: <b>{category_badge(category)}</b>\n\n"
+            f"📌 Toifa: <b>{category_badge(category)}</b>\n"
+            f"⚡️ Tanlov: <b>{action_label}</b>\n\n"
             "1️⃣ Gumondorning <code>@username</code>, Telegram <code>ID</code> sini yuboring "
             "yoki uning xabarini shu yerga <b>Forward</b> qiling:",
             reply_markup=cancel_keyboard(),
