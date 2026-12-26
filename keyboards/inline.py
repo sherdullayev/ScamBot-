@@ -231,6 +231,9 @@ def admin_panel_kb(force_sub_enabled: bool) -> InlineKeyboardMarkup:
             [
                 InlineKeyboardButton(text="🔐 Majburiy obuna kanallari", callback_data="adm_menu:req_channels"),
             ],
+            [
+                InlineKeyboardButton(text="📅 Referal tugash sanasi", callback_data="adm_menu:ref_deadline"),
+            ],
         ]
     )
 

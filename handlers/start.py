@@ -251,6 +251,9 @@ async def msg_referral(message: Message, repo: Repository, bot: Bot) -> None:
         ref_count=ref_count,
         leaderboard=leaderboard,
     )
+    deadline = await repo.get_setting("ref_deadline", "")
+    if deadline:
+        text += f"\n\n📅 <b>Tugash sanasi:</b> <code>{deadline}</code>"
     await message.answer(text, disable_web_page_preview=True)
 
 

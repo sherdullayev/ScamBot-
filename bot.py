@@ -20,6 +20,7 @@ from database.queries import Repository
 from handlers import setup_routers
 from middlewares.subscription import UserAccessMiddleware
 from middlewares.throttling import ThrottlingMiddleware
+from services.scheduler import monthly_report_scheduler
 
 
 async def setup_bot_commands(bot: Bot, config: Config) -> None:
@@ -87,6 +88,7 @@ async def run_webhook(bot: Bot, dp: Dispatcher, db: Database, config: Config) ->
             drop_pending_updates=True,
         )
         logging.info("Webhook o'rnatildi: %s", webhook_url)
+        asyncio.create_task(monthly_report_scheduler(bot, dp["repo"], config))
 
     async def on_shutdown(_app: web.Application) -> None:
         await db.close()
@@ -120,6 +122,7 @@ async def run_polling(bot: Bot, dp: Dispatcher, db: Database, config: Config) ->
         logging.info("Bot polling rejimida ishga tushmoqda (@uzscambase)...")
         await setup_bot_commands(bot, config)
         await bot.delete_webhook(drop_pending_updates=True)
+        asyncio.create_task(monthly_report_scheduler(bot, dp["repo"], config))
         await dp.start_polling(bot)
     finally:
         await db.close()

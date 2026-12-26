@@ -854,3 +854,42 @@ async def cb_adm_req_del(callback: CallbackQuery, repo: Repository, config: Conf
         else:
             text = "🔐 <b>Majburiy obuna ro'yxati hozircha bo'sh.</b>"
         await callback.message.edit_text(text, reply_markup=_req_channels_kb(channels), disable_web_page_preview=True)
+
+
+# ------------------------------------------------------------------
+# Referal tugash sanasini belgilash
+# ------------------------------------------------------------------
+class AdminRefDeadlineState(StatesGroup):
+    waiting_date = State()
+
+
+@router.callback_query(F.data == "adm_menu:ref_deadline")
+async def cb_adm_ref_deadline(callback: CallbackQuery, state: FSMContext, repo: Repository, config: Config) -> None:
+    if not await repo.is_admin(callback.from_user.id, config.super_admin_ids):
+        await callback.answer("⛔️ Ruxsat yo'q!", show_alert=True)
+        return
+    current = await repo.get_setting("ref_deadline", "Belgilanmagan")
+    await state.set_state(AdminRefDeadlineState.waiting_date)
+    await callback.answer()
+    if callback.message:
+        await callback.message.answer(
+            f"📅 <b>Hozirgi referal tugash sanasi:</b> <code>{esc(current)}</code>\n\n"
+            "Yangi sanani yuboring (masalan: <code>14.01.2027</code> yoki <code>2027-01-14</code>):",
+            reply_markup=cancel_keyboard(),
+        )
+
+
+@router.message(AdminRefDeadlineState.waiting_date)
+async def msg_adm_ref_deadline(message: Message, state: FSMContext, repo: Repository, config: Config) -> None:
+    if not message.from_user or not await repo.is_admin(message.from_user.id, config.super_admin_ids):
+        return
+    new_date = (message.text or "").strip()
+    if not new_date:
+        await message.answer("⚠️ Iltimos, sanani yuboring.")
+        return
+    await repo.set_setting("ref_deadline", new_date)
+    await state.clear()
+    await message.answer(
+        f"✨ Referal tugash sanasi yangilandi: <b>{esc(new_date)}</b>",
+        reply_markup=main_menu_keyboard(True),
+    )

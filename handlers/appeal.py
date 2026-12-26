@@ -9,6 +9,7 @@ from keyboards.inline import admin_appeal_review_kb, appeal_confirm_kb
 from keyboards.reply import BTN_APPEAL, BTN_DONE, cancel_keyboard, main_menu_keyboard
 from utils.i18n import all_btn_texts
 from services.publisher import send_evidence_media
+from services.scheduler import send_report_to_all_admins
 from states.forms import AppealState
 from utils.helpers import dump_evidence, esc, not_command, parse_search_query
 from utils.media import append_fsm_media, extract_media_item
@@ -147,16 +148,18 @@ async def submit_appeal(
             reply_markup=main_menu_keyboard(is_admin),
         )
 
+    entry = await repo.get_blacklist_entry(data["blacklist_id"])
+    uname = f"@{esc(user.username)}" if user.username else f"<code>{user.id}</code>"
+    target_uname = f"@{esc(entry['target_username'])}" if entry and entry.get("target_username") else "—"
+    appeal_text = (
+        f"⚖️ <b>YANGI APELLYATSIYA #{appeal_id}</b>\n"
+        f"📌 <b>Qora ro'yxat yozuvi:</b> #{data['blacklist_id']} ({target_uname})\n"
+        f"👤 <b>Ariza beruvchi:</b> {uname} (<code>{user.id}</code>)\n"
+        f"📝 <b>Sabab / Izoh:</b> {esc(data['reason'])}"
+    )
+    await send_report_to_all_admins(bot, repo, config, appeal_text, reply_markup=admin_appeal_review_kb(appeal_id))
     if config.review_chat_ids:
-        entry = await repo.get_blacklist_entry(data["blacklist_id"])
-        uname = f"@{esc(user.username)}" if user.username else f"<code>{user.id}</code>"
-        target_uname = f"@{esc(entry['target_username'])}" if entry and entry.get("target_username") else "—"
-        text = (
-            f"⚖️ <b>YANGI APELLYATSIYA #{appeal_id}</b>\n"
-            f"📌 <b>Qora ro'yxat yozuvi:</b> #{data['blacklist_id']} ({target_uname})\n"
-            f"👤 <b>Ariza beruvchi:</b> {uname} (<code>{user.id}</code>)\n"
-            f"📝 <b>Sabab / Izoh:</b> {esc(data['reason'])}"
-        )
+        text = appeal_text
         for chat_id in config.review_chat_ids:
             await send_evidence_media(bot, chat_id, evidence_json)
             await bot.send_message(

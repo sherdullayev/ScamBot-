@@ -9,6 +9,7 @@ from keyboards.inline import admin_report_review_kb, report_action_kb, report_ca
 from keyboards.reply import BTN_DONE, BTN_REPORT, BTN_SKIP, cancel_keyboard, main_menu_keyboard
 from utils.i18n import DEFAULT_LANG, all_btn_texts, t
 from services.publisher import format_blacklist_text, send_evidence_media
+from services.scheduler import send_report_to_all_admins
 from states.forms import ReportState
 from utils.helpers import (
     category_badge,
@@ -256,13 +257,17 @@ async def submit_report(
             reply_markup=main_menu_keyboard(is_admin),
         )
 
-    if config.review_chat_ids and entry:
+    if entry:
         reporter_label = f"@{esc(user.username)}" if user.username else f"<a href='tg://user?id={user.id}'>{esc(user.full_name)}</a>"
+        action_line = f"⚡️ <b>Tanlov:</b> {esc(data.get('report_action', '—'))}\n" if data.get("report_action") else ""
         admin_text = (
             f"🆕 <b>YANGI SHIKOYAT ARIZASI #{entry_id}</b>\n"
-            f"📨 <b>Yuboruvchi:</b> {reporter_label} (<code>{user.id}</code>)\n\n"
+            f"📨 <b>Yuboruvchi:</b> {reporter_label} (<code>{user.id}</code>)\n"
+            + action_line + "\n"
             + format_blacklist_text(entry, config, prior_matches=prior_matches)
         )
+        await send_report_to_all_admins(bot, repo, config, admin_text, reply_markup=admin_report_review_kb(entry_id))
+    if config.review_chat_ids and entry:
         for chat_id in config.review_chat_ids:
             await send_evidence_media(bot, chat_id, evidence_json)
             await bot.send_message(
