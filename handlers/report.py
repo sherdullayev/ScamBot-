@@ -7,6 +7,7 @@ from config import Config
 from database.queries import Repository
 from keyboards.inline import admin_report_review_kb, report_category_kb, report_confirm_kb
 from keyboards.reply import BTN_DONE, BTN_REPORT, BTN_SKIP, cancel_keyboard, main_menu_keyboard
+from utils.i18n import all_btn_texts
 from services.publisher import format_blacklist_text, send_evidence_media
 from states.forms import ReportState
 from utils.helpers import (
@@ -26,7 +27,7 @@ router = Router(name="report")
 
 
 @router.message(Command("report"))
-@router.message(F.text == BTN_REPORT)
+@router.message(F.text.in_(all_btn_texts("btn_report")))
 async def start_report(message: Message, state: FSMContext) -> None:
     await state.clear()
     await state.set_state(ReportState.category)
@@ -150,7 +151,7 @@ async def enter_description(message: Message, state: FSMContext) -> None:
     )
 
 
-@router.message(ReportState.evidence, F.text == BTN_DONE)
+@router.message(ReportState.evidence, F.text.in_(all_btn_texts("btn_done")))
 async def finish_evidence(message: Message, state: FSMContext) -> None:
     data = await state.get_data()
     evidence = data.get("evidence", [])

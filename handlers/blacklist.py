@@ -8,6 +8,7 @@ from config import Config
 from database.queries import Repository
 from keyboards.inline import blacklist_browser_kb, blacklist_entry_back_kb
 from keyboards.reply import BTN_BLACKLIST
+from utils.i18n import all_btn_texts
 from services.publisher import format_blacklist_text, send_evidence_media
 from utils.helpers import esc, format_card_display, format_phone_display
 
@@ -59,7 +60,7 @@ async def _render_blacklist_page(repo: Repository, filter_key: str, page: int) -
 
 
 @router.message(Command("blacklist"))
-@router.message(F.text == BTN_BLACKLIST)
+@router.message(F.text.in_(all_btn_texts("btn_blacklist")))
 async def open_blacklist(message: Message, state: FSMContext, repo: Repository) -> None:
     await state.clear()
     text, kb = await _render_blacklist_page(repo, filter_key="all", page=0)

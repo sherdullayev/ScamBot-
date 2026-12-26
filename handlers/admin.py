@@ -14,6 +14,7 @@ from keyboards.inline import (
     admin_panel_kb,
 )
 from keyboards.reply import BTN_ADMIN_PANEL, BTN_SKIP, cancel_keyboard, main_menu_keyboard
+from utils.i18n import all_btn_texts
 from services.publisher import (
     publish_nomination_winner,
     publish_profile_to_channel,
@@ -388,7 +389,7 @@ async def _show_admin_panel(target: Message, repo: Repository, config: Config) -
 
 
 @router.message(Command("admin"))
-@router.message(F.text == BTN_ADMIN_PANEL)
+@router.message(F.text.in_(all_btn_texts("btn_admin_panel")))
 async def open_admin_panel(message: Message, state: FSMContext, repo: Repository, config: Config) -> None:
     if not message.from_user or not await repo.is_admin(message.from_user.id, config.super_admin_ids):
         await message.answer("⛔ Bu bo'lim faqat administratorlar uchun.")

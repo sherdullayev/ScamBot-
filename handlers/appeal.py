@@ -7,6 +7,7 @@ from config import Config
 from database.queries import Repository
 from keyboards.inline import admin_appeal_review_kb, appeal_confirm_kb
 from keyboards.reply import BTN_APPEAL, BTN_DONE, cancel_keyboard, main_menu_keyboard
+from utils.i18n import all_btn_texts
 from services.publisher import send_evidence_media
 from states.forms import AppealState
 from utils.helpers import dump_evidence, esc, not_command, parse_search_query
@@ -16,7 +17,7 @@ router = Router(name="appeal")
 
 
 @router.message(Command("appeal"))
-@router.message(F.text == BTN_APPEAL)
+@router.message(F.text.in_(all_btn_texts("btn_appeal")))
 async def start_appeal(message: Message, state: FSMContext) -> None:
     await state.clear()
     await state.set_state(AppealState.blacklist_id)
@@ -86,7 +87,7 @@ async def enter_appeal_reason(message: Message, state: FSMContext) -> None:
     )
 
 
-@router.message(AppealState.evidence, F.text == BTN_DONE)
+@router.message(AppealState.evidence, F.text.in_(all_btn_texts("btn_done")))
 async def finish_appeal_evidence(message: Message, state: FSMContext) -> None:
     data = await state.get_data()
     evidence = data.get("evidence", [])

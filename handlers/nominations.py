@@ -6,6 +6,7 @@ from aiogram.types import CallbackQuery, Message
 from database.queries import Repository
 from keyboards.inline import nomination_vote_kb, nominations_list_kb
 from keyboards.reply import BTN_NOMINATIONS
+from utils.i18n import all_btn_texts
 from utils.helpers import esc, role_badge
 
 router = Router(name="nominations")
@@ -55,7 +56,7 @@ async def _render_nomination_view(repo: Repository, nomination_id: int, user_id:
 
 
 @router.message(Command("nominations"))
-@router.message(F.text == BTN_NOMINATIONS)
+@router.message(F.text.in_(all_btn_texts("btn_nominations")))
 async def open_nominations(message: Message, state: FSMContext, repo: Repository) -> None:
     await state.clear()
     nominations = await repo.list_nominations(active_only=False)

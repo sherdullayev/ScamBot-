@@ -11,6 +11,7 @@ from aiogram.types import (
 from config import Config
 from database.queries import Repository
 from keyboards.reply import BTN_SEARCH, cancel_keyboard, main_menu_keyboard
+from utils.i18n import all_btn_texts
 from services.publisher import format_blacklist_text, format_profile_text, send_evidence_media
 from states.forms import SearchState
 from utils.helpers import esc, normalize_username, not_command, parse_search_query
@@ -19,7 +20,7 @@ router = Router(name="search")
 
 
 @router.message(Command("search", "check"))
-@router.message(F.text == BTN_SEARCH)
+@router.message(F.text.in_(all_btn_texts("btn_search")))
 async def start_search(message: Message, state: FSMContext) -> None:
     await state.clear()
     await state.set_state(SearchState.waiting_query)

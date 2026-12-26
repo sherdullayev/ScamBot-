@@ -13,6 +13,7 @@ from keyboards.inline import (
     reseller_role_kb,
 )
 from keyboards.reply import BTN_DONE, BTN_PROFILES, BTN_SKIP, cancel_keyboard, main_menu_keyboard
+from utils.i18n import all_btn_texts
 from services.publisher import format_profile_text, send_evidence_media
 from states.forms import ResellerApplyState, TradeLogState
 from utils.helpers import dump_evidence, esc, not_command, role_badge
@@ -22,7 +23,7 @@ router = Router(name="reseller")
 
 
 @router.message(Command("reseller", "profiles"))
-@router.message(F.text == BTN_PROFILES)
+@router.message(F.text.in_(all_btn_texts("btn_profiles")))
 async def open_profiles_hub(message: Message, state: FSMContext, repo: Repository) -> None:
     await state.clear()
     user = message.from_user
@@ -193,7 +194,7 @@ async def enter_reseller_bio(message: Message, state: FSMContext) -> None:
     )
 
 
-@router.message(ResellerApplyState.evidence, F.text == BTN_DONE)
+@router.message(ResellerApplyState.evidence, F.text.in_(all_btn_texts("btn_done")))
 async def finish_reseller_evidence(message: Message, state: FSMContext) -> None:
     data = await state.get_data()
     evidence = data.get("evidence", [])
@@ -330,7 +331,7 @@ async def enter_trade_note(message: Message, state: FSMContext) -> None:
     )
 
 
-@router.message(TradeLogState.evidence, F.text == BTN_DONE)
+@router.message(TradeLogState.evidence, F.text.in_(all_btn_texts("btn_done")))
 async def submit_trade_log(
     message: Message,
     state: FSMContext,
