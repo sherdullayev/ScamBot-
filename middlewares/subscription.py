@@ -19,7 +19,7 @@ async def is_user_subscribed(bot: Bot, channel_id: str | int, user_id: int) -> b
         if cid.startswith("https://t.me/") or cid.startswith("http://t.me/"):
             slug = cid.rstrip("/").split("/")[-1]
             if not slug.startswith("+"):
-                cid = f"@{slug}"
+                channel_id = f"@{slug}"
         elif cid.lstrip("-").isdigit():
             channel_id = int(cid)
         else:
@@ -58,20 +58,38 @@ async def get_missing_channels(
     return missing
 
 
+def _normalize_url(raw_url: str, fallback_id: str = "") -> str:
+    url = (raw_url or "").strip()
+    if url.startswith("https://") or url.startswith("http://"):
+        return url
+    if url.startswith("@"):
+        return f"https://t.me/{url.lstrip('@')}"
+    if url.startswith("t.me/"):
+        return f"https://{url}"
+    fid = (fallback_id or "").strip()
+    if fid.startswith("@"):
+        return f"https://t.me/{fid.lstrip('@')}"
+    return "https://t.me/uzscambase"
+
+
 def build_subscribe_keyboard(channels: list[dict[str, str]] | str) -> InlineKeyboardMarkup:
     rows: list[list[InlineKeyboardButton]] = []
     if isinstance(channels, str):
-        rows.append([InlineKeyboardButton(text="⚜️ Obuna bo'lish / Subscribe", url=channels)])
+        rows.append([InlineKeyboardButton(text="⚜️ Obuna bo'lish / Subscribe", url=_normalize_url(channels))])
     else:
         for i, ch in enumerate(channels, 1):
             label = ch.get("title") or f"Kanal #{i}"
-            rows.append([InlineKeyboardButton(text=f"⚜️ {label}", url=ch["url"])])
+            url = _normalize_url(ch.get("url", ""), ch.get("id", ""))
+            rows.append([InlineKeyboardButton(text=f"⚜️ {label}", url=url)])
     rows.append([InlineKeyboardButton(text="✨ Obuna bo'ldim / Check", callback_data="check_subscription")])
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 def build_subscribe_prompt(channels: list[dict[str, str]]) -> str:
-    links = "\n".join(f"  ▪️ <a href=\"{ch['url']}\">{ch.get('title') or ch['id']}</a>" for ch in channels)
+    links = "\n".join(
+        f"  ▪️ <a href=\"{_normalize_url(ch.get('url', ''), ch.get('id', ''))}\">{ch.get('title') or ch['id']}</a>"
+        for ch in channels
+    )
     return (
         "🔐 <b>Davom etish uchun quyidagi kanal va guruhlarga obuna bo'ling:</b>\n\n"
         f"{links}\n\n"
