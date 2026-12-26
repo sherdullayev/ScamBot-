@@ -99,6 +99,9 @@ async def confirm_referral_if_pending(repo: Repository, new_user_id: int) -> int
     key = str(referrer_id)
     stats[key] = stats.get(key, 0) + 1
     await _save_ref_stats(repo, stats)
+    ref_map = await get_referral_map(repo)
+    ref_map[str(new_user_id)] = referrer_id
+    await save_referral_map(repo, ref_map)
     return referrer_id
 
 
@@ -112,3 +115,46 @@ async def get_top_referrers(repo: Repository, limit: int = 10) -> list[tuple[int
     items = [(int(uid), int(cnt)) for uid, cnt in stats.items() if uid.isdigit() and int(cnt) > 0]
     items.sort(key=lambda x: x[1], reverse=True)
     return items[:limit]
+
+
+async def get_referral_map(repo: Repository) -> dict[str, int]:
+    raw = await repo.get_setting("ref_map", "{}")
+    try:
+        data = json.loads(raw or "{}")
+        if isinstance(data, dict):
+            return {str(k): int(v) for k, v in data.items()}
+    except Exception:
+        pass
+    return {}
+
+
+async def save_referral_map(repo: Repository, ref_map: dict[str, int]) -> None:
+    await repo.set_setting("ref_map", json.dumps(ref_map))
+
+
+async def recheck_active_referrals(bot, repo: Repository, config: Config) -> tuple[int, int]:
+    """Anti-fake himoya: kanal/guruhdan chiqib ketgan referallarni qayta tekshiradi."""
+    from middlewares.subscription import get_missing_channels
+
+    ref_map = await get_referral_map(repo)
+    if not ref_map:
+        return 0, 0
+    stats = await _get_ref_stats(repo)
+    checked = 0
+    removed = 0
+    for invited_str, referrer_id in list(ref_map.items()):
+        if not invited_str.isdigit():
+            continue
+        invited_id = int(invited_str)
+        checked += 1
+        missing = await get_missing_channels(bot, repo, config, invited_id)
+        if missing:
+            removed += 1
+            ref_map.pop(invited_str, None)
+            rkey = str(referrer_id)
+            if stats.get(rkey, 0) > 0:
+                stats[rkey] = max(0, stats[rkey] - 1)
+    if removed > 0:
+        await save_referral_map(repo, ref_map)
+        await _save_ref_stats(repo, stats)
+    return checked, removed

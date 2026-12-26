@@ -260,9 +260,15 @@ async def submit_report(
     if entry:
         reporter_label = f"@{esc(user.username)}" if user.username else f"<a href='tg://user?id={user.id}'>{esc(user.full_name)}</a>"
         action_line = f"⚡️ <b>Tanlov:</b> {esc(data.get('report_action', '—'))}\n" if data.get("report_action") else ""
+        repeat_banner = (
+            f"🔥 <b>TAKRORIY SCAMER!</b> (Bazadagi avvalgi shikoyatlar: <b>{prior_matches}</b> ta)\n"
+            if prior_matches >= 1
+            else ""
+        )
         admin_text = (
-            f"🆕 <b>YANGI SHIKOYAT ARIZASI #{entry_id}</b>\n"
-            f"📨 <b>Yuboruvchi:</b> {reporter_label} (<code>{user.id}</code>)\n"
+            repeat_banner
+            + f"🆕 <b>YANGI SHIKOYAT ARIZASI #{entry_id}</b>\n"
+            + f"📨 <b>Yuboruvchi:</b> {reporter_label} (<code>{user.id}</code>)\n"
             + action_line + "\n"
             + format_blacklist_text(entry, config, prior_matches=prior_matches)
         )
